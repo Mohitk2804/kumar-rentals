@@ -1,4 +1,4 @@
-import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial, OrbitControls, useGLTF } from '@react-three/drei';
+import { ContactShadows, Environment, Lightformer, MeshReflectorMaterial, OrbitControls, useGLTF, useProgress } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
@@ -197,6 +197,21 @@ function TurntableFloorRing({ isDark }: { isDark: boolean }) {
   );
 }
 
+function ShowroomLoaderOverlay() {
+  const { active, progress } = useProgress();
+  if (!active) return null;
+  return (
+    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/35 backdrop-blur-sm pointer-events-none">
+      <div className="px-5 py-3 rounded-full bg-[var(--bg-surface)]/90 border border-[var(--border-hairline)] flex items-center gap-3 shadow-lg">
+        <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-ping" />
+        <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--text-primary)]">
+          Loading 3D Model · {Math.round(progress)}%
+        </span>
+      </div>
+    </div>
+  );
+}
+
 export function Homepage3DShowcase() {
   const { theme } = useTheme();
   const showcaseVehicles = useMemo(
@@ -281,6 +296,7 @@ export function Homepage3DShowcase() {
 
       {/* FULL-SCREEN LIVE 3D SHOWROOM CANVAS */}
       <div className="absolute inset-0 z-0">
+        <ShowroomLoaderOverlay />
         <Canvas
           shadows={!isMobile}
           dpr={isMobile ? [1, 1.4] : [1, 2]}
