@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #FFFFFF;
+    --bg-surface: #F7F8FA;
+    --bg-elevated: #ECEEF2;
+    --text-primary: #090A0D;
+    --text-secondary: #3A404D;
+    --text-muted: #6E7687;
+    --border-hairline: rgba(9, 10, 13, 0.1);
+    --accent: #1D4ED8;
+    --accent-gold: #B88A44;
+    --accent-soft: rgba(29, 78, 216, 0.08);
+    --accent-contrast: #FFFFFF;
+  }
+
+  .dark {
+    --bg-canvas: #030305;
+    --bg-surface: #0A0B10;
+    --bg-elevated: #12141D;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8C0D0;
+    --text-muted: #6C7486;
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --accent: #E5C17B;
+    --accent-gold: #E5C17B;
+    --accent-soft: rgba(229, 193, 123, 0.12);
+    --accent-contrast: #030305;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes slow-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: slow-marquee 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

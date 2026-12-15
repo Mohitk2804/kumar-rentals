@@ -1,0 +1,20 @@
+{
+  "homepage_3d_display": [
+    {
+      "slug": "maruti-suzuki-ertiga",
+      "name": "Maruti Suzuki Ertiga",
+      "file": "/models/maruti-suzuki-ertiga.glb",
+      "source": "https://sketchfab.com/3d-models/none-4f14afac3ac44ec4a2fb153e18452f8b",
+      "license": "Sketchfab CC Attribution",
+      "status": "installed"
+    },
+    {
+      "slug": "hyundai-creta",
+      "name": "Hyundai Creta",
+      "file": "/models/hyundai-creta.glb",
+      "source": "https://sketchfab.com/3d-models/none-3cc28d4cf5574383b7dc030638ee6199",
+      "license": "Sketchfab Downloadable",
+      "status": "installed"
+    }
+  ]
+}

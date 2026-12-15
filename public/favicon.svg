@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#04060A"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" stroke="url(#champagne)" stroke-width="6" stroke-opacity="0.65"/>
+  <path d="M138 156V356M138 256L242 156M180 216L252 356" stroke="#F5F7FA" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M278 356V156H344C380 156 402 176 402 208C402 238 380 258 344 258H278M338 258L406 356" stroke="url(#champagne)" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>
+  <defs>
+    <linearGradient id="champagne" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8CFA8"/>
+      <stop offset="0.5" stop-color="#D4AF7A"/>
+      <stop offset="1" stop-color="#9A7B4F"/>
+    </linearGradient>
+  </defs>
+</svg>
