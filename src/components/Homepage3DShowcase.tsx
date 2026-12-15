@@ -43,15 +43,31 @@ function GlbVehicle({
 
     const scale = 4.25 / (Math.max(size.x, size.y, size.z) || 1);
     clone.scale.setScalar(scale);
+    clone.position.set(0, 0, 0);
     clone.updateMatrixWorld(true);
 
     const scaledBox = new THREE.Box3().setFromObject(clone);
     const scaledCenter = new THREE.Vector3();
     scaledBox.getCenter(scaledCenter);
 
-    clone.position.x -= scaledCenter.x;
-    clone.position.z -= scaledCenter.z;
-    clone.position.y -= scaledBox.min.y;
+    // Ground specifically using wheel/tyre meshes if present so stray interior/helper vertices never lift the car into mid-air
+    const wheelBox = new THREE.Box3();
+    let hasWheels = false;
+    clone.traverse((child) => {
+      if (child instanceof THREE.Mesh) {
+        const n = (child.name || '').toLowerCase();
+        if (n.includes('wheel') || n.includes('tire') || n.includes('tyre')) {
+          wheelBox.expandByObject(child);
+          hasWheels = true;
+        }
+      }
+    });
+
+    const groundY = hasWheels && !wheelBox.isEmpty() ? wheelBox.min.y : scaledBox.min.y;
+
+    clone.position.x = -scaledCenter.x;
+    clone.position.z = -scaledCenter.z;
+    clone.position.y = -groundY;
 
     const paints: THREE.MeshPhysicalMaterial[] = [];
     clone.traverse((child) => {
